@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calcul Moyenne Générale - ISAMM</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#4e73df,#1cc88a);
+    padding:20px;
+}
+.container{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    max-width:1000px;
+    margin:auto;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+h2{
+    text-align:center;
+}
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #ddd;
+    padding:8px;
+    text-align:center;
+}
+input{
+    width:70px;
+    padding:5px;
+}
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#4e73df;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.result{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Calcul Moyenne Générale - 1ère Année</h2>
+
+<table>
+<tr>
+<th>Matière</th>
+<th>Coeff</th>
+<th>DS (40%)</th>
+<th>Examen (60%)</th>
+</tr>
+
+<tr><td>Sociologie</td><td>2</td><td><input type="number" id="ds1"></td><td><input type="number" id="ex1"></td></tr>
+<tr><td>Institutions Audiovisuelles</td><td>1.5</td><td><input type="number" id="ds2"></td><td><input type="number" id="ex2"></td></tr>
+<tr><td>Histoire du Multimédia</td><td>1</td><td><input type="number" id="ds3"></td><td><input type="number" id="ex3"></td></tr>
+<tr><td>Méthodologie de Recherche</td><td>2</td><td><input type="number" id="ds4"></td><td><input type="number" id="ex4"></td></tr>
+<tr><td>Fondements Théoriques</td><td>1.5</td><td><input type="number" id="ds5"></td><td><input type="number" id="ex5"></td></tr>
+<tr><td>Introduction Communication</td><td>1.5</td><td><input type="number" id="ds6"></td><td><input type="number" id="ex6"></td></tr>
+<tr><td>Théorie Médias de Masse</td><td>0.5</td><td><input type="number" id="ds7"></td><td><input type="number" id="ex7"></td></tr>
+<tr><td>Anglais</td><td>1</td><td><input type="number" id="ds8"></td><td><input type="number" id="ex8"></td></tr>
+<tr><td>Techniques Communication</td><td>1</td><td><input type="number" id="ds9"></td><td><input type="number" id="ex9"></td></tr>
+<tr><td>Projet d’Application</td><td>1.5</td><td><input type="number" id="ds10"></td><td><input type="number" id="ex10"></td></tr>
+<tr><td>Scénographie 3D</td><td>1.5</td><td><input type="number" id="ds11"></td><td><input type="number" id="ex11"></td></tr>
+
+</table>
+
+<button onclick="calculer()">Calculer Moyenne Générale</button>
+
+<div class="result" id="resultat"></div>
+
+</div>
+
+<script>
+function calculer(){
+
+let total = 0;
+let totalCoeff = 0;
+
+let coeffs = [2,1.5,1,2,1.5,1.5,0.5,1,1,1.5,1.5];
+
+for(let i=1;i<=11;i++){
+
+    let ds = parseFloat(document.getElementById("ds"+i).value) || 0;
+    let ex = parseFloat(document.getElementById("ex"+i).value) || 0;
+
+    let moyenne = (ds*0.4) + (ex*0.6);
+
+    total += moyenne * coeffs[i-1];
+    totalCoeff += coeffs[i-1];
+}
+
+let moyenneGenerale = total / totalCoeff;
+
+document.getElementById("resultat").innerHTML =
+"Votre moyenne générale est : " + moyenneGenerale.toFixed(2) + " / 20";
+}
+</script>
+
+</body>
+</html>
